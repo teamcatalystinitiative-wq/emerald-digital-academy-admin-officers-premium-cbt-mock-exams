@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emerald Digital Academy — Premium CBT</title>
+<style>
+:root{
+  --e9:#064e3b;--e8:#065f46;--e7:#047857;--e6:#059669;--e5:#10b981;
+  --e4:#34d399;--e1:#d1fae5;--e0:#ecfdf5;
+  --glass:rgba(236,253,245,0.78);--gb:rgba(16,185,129,0.22);
+  --sh:0 8px 32px rgba(6,78,59,0.18);
+  --red:#dc2626;--reddk:#991b1b;--warn:#d97706;
+  --txt:#064e3b;--txtl:#047857;--wh:#ffffff;
+  --g2:#e5e7eb;--g4:#9ca3af;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:linear-gradient(135deg,#064e3b 0%,#065f46 45%,#047857 100%);min-height:100vh;color:var(--txt)}
+
+/* HEADER */
+.hdr{background:linear-gradient(90deg,var(--e9),var(--e8));padding:14px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 4px 20px rgba(0,0,0,.35);position:sticky;top:0;z-index:200}
+.hdr-logo{width:42px;height:42px;background:linear-gradient(135deg,var(--e5),var(--e4));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:var(--e9);flex-shrink:0}
+.hdr-t h1{font-size:1.05rem;font-weight:800;color:var(--wh);line-height:1.2}
+.hdr-t p{font-size:.65rem;color:var(--e4);letter-spacing:.5px;text-transform:uppercase}
+
+/* GLASS CARD */
+.glass{background:var(--glass);backdrop-filter:blur(18px);border:1px solid var(--gb);border-radius:16px;box-shadow:var(--sh)}
+
+/* LOGIN */
+#loginWrap{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 74px);padding:20px}
+.login-card{width:100%;max-width:430px;padding:38px 34px}
+.login-card h2{font-size:1.45rem;font-weight:800;color:var(--e9);margin-bottom:4px}
+.login-card .sub{font-size:.84rem;color:var(--txtl);margin-bottom:26px;line-height:1.5}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:.75rem;font-weight:700;color:var(--e8);margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px}
+.fg input,.fg select{width:100%;padding:11px 13px;border:1.5px solid var(--gb);border-radius:9px;background:rgba(255,255,255,.82);font-size:.93rem;color:var(--txt);outline:none;transition:border-color .2s;font-family:inherit}
+.fg input:focus,.fg select:focus{border-color:var(--e5);background:#fff}
+.err{background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.3);color:var(--red);padding:9px 13px;border-radius:8px;font-size:.83rem;margin-bottom:14px;display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 22px;border:none;border-radius:9px;cursor:pointer;font-size:.93rem;font-weight:700;transition:all .18s;font-family:inherit}
+.btn-p{background:linear-gradient(135deg,var(--e7),var(--e6));color:#fff;width:100%;box-shadow:0 4px 14px rgba(5,150,105,.38)}
+.btn-p:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(5,150,105,.48)}
+.btn-d{background:linear-gradient(135deg,var(--reddk),var(--red));color:#fff;box-shadow:0 4px 12px rgba(220,38,38,.32)}
+.btn-d:hover{transform:translateY(-1px)}
+.btn-o{background:rgba(255,255,255,.72);color:var(--e8);border:1.5px solid var(--gb)}
+.btn-o:hover{background:#fff}
+.login-ft{margin-top:20px;text-align:center;font-size:.72rem;color:var(--g4)}
+
+/* LOCK */
+#lockWrap{display:none;align-items:center;justify-content:center;min-height:calc(100vh - 74px);padding:20px}
+.lock-card{text-align:center;padding:50px 38px;max-width:420px;width:100%}
+.lock-icon{font-size:3.8rem;margin-bottom:14px}
+.lock-card h2{font-size:1.35rem;font-weight:800;color:var(--e9);margin-bottom:10px}
+.lock-card p{font-size:.88rem;color:var(--txtl);line-height:1.6}
+
+/* EXAM */
+#examWrap{display:none}
+.exam-grid{display:grid;grid-template-columns:1fr 216px;gap:18px;max-width:1080px;margin:0 auto;padding:18px 14px;align-items:start}
+.dash{position:sticky;top:74px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.dbadge{background:linear-gradient(135deg,var(--e8),var(--e7));color:#fff;border-radius:11px;padding:13px 14px;text-align:center}
+.dbadge .lb{font-size:.65rem;text-transform:uppercase;letter-spacing:.5px;opacity:.82}
+.dbadge .vl{font-size:1rem;font-weight:800;margin-top:2px;word-break:break-word}
+.timer-b{background:linear-gradient(135deg,var(--e9),var(--e8));border:2px solid var(--e5)}
+.timer-b .vl{font-size:1.5rem;letter-spacing:2px;font-family:monospace}
+.timer-b.warn{border-color:var(--warn);background:linear-gradient(135deg,#78350f,#92400e)}
+.timer-b.crit{border-color:var(--red);background:linear-gradient(135deg,var(--reddk),var(--red));animation:pls 1s infinite}
+@keyframes pls{0%,100%{opacity:1}50%{opacity:.72}}
+.btn-fin{width:100%;padding:13px}
+.pal-sec h4{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--txtl);margin-bottom:9px}
+.pal-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.pq{aspect-ratio:1;border:none;border-radius:6px;font-size:.7rem;font-weight:700;cursor:pointer;transition:all .14s;background:var(--g2);color:#6b7280}
+.pq.vis{background:#fef3c7;color:#92400e}
+.pq.ans{background:var(--e5);color:#fff}
+.pq.cur{background:#3b82f6;color:#fff;box-shadow:0 0 0 2px #93c5fd}
+.pal-leg{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.leg-i{display:flex;align-items:center;gap:5px;font-size:.67rem;color:var(--txtl)}
+.ldot{width:9px;height:9px;border-radius:3px;flex-shrink:0}
+.d-gy{background:var(--g2)}.d-ye{background:#fef3c7;border:1px solid #fbbf24}
+.d-gr{background:var(--e5)}.d-bl{background:#3b82f6}
+
+/* QUESTION */
+.q-col{display:flex;flex-direction:column;gap:14px}
+.q-card{padding:30px}
+.q-meta{display:flex;align-items:center;gap:8px;margin-bottom:18px}
+.q-badge{background:var(--e1);color:var(--e8);padding:3px 11px;border-radius:20px;font-size:.72rem;font-weight:700}
+.q-txt{font-size:1.03rem;font-weight:600;color:var(--e9);line-height:1.65;margin-bottom:22px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;align-items:center;gap:13px;padding:13px 16px;border:2px solid var(--gb);border-radius:11px;background:rgba(255,255,255,.72);cursor:pointer;transition:all .14s;text-align:left;width:100%;font-size:.9rem;color:var(--txt);font-family:inherit}
+.opt:hover{border-color:var(--e4);background:rgba(255,255,255,.94)}
+.opt.sel{border-color:var(--e6);background:linear-gradient(135deg,rgba(16,185,129,.1),rgba(52,211,153,.07))}
+.opt-lt{width:26px;height:26px;border-radius:6px;background:var(--e1);color:var(--e8);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;flex-shrink:0;transition:all .14s}
+.opt.sel .opt-lt{background:var(--e6);color:#fff}
+.nav-row{display:flex;align-items:center;gap:9px}
+.btn-nav{padding:10px 20px;font-size:.88rem;font-weight:700;border:1.5px solid var(--gb);border-radius:9px;background:rgba(255,255,255,.72);color:var(--e8);cursor:pointer;transition:all .18s;font-family:inherit}
+.btn-nav:hover{background:#fff}
+.btn-nav:disabled{opacity:.38;cursor:not-allowed}
+.sp{flex:1}
+
+/* MODAL */
+.m-ov{position:fixed;inset:0;z-index:500;background:rgba(6,78,59,.58);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px}
+.m-ov.show{display:flex}
+.m-card{background:#fff;border-radius:16px;padding:32px 28px;max-width:400px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.28)}
+.m-card h3{font-size:1.2rem;font-weight:800;color:var(--e9);margin-bottom:5px}
+.m-sub{font-size:.82rem;color:var(--txtl);margin-bottom:18px}
+.m-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:22px}
+.mst{background:var(--e0);border-radius:9px;padding:11px 12px;text-align:center}
+.mst .ml{font-size:.67rem;text-transform:uppercase;letter-spacing:.4px;color:var(--txtl);margin-bottom:3px}
+.mst .mv{font-size:1.25rem;font-weight:800;color:var(--e9)}
+.mv.wr{color:var(--warn)}.mv.rd{color:var(--red)}
+.m-acts{display:flex;gap:9px}
+.m-acts .btn{flex:1}
+
+/* REVIEW */
+#reviewWrap{display:none;padding:18px 14px 40px}
+.rev-inner{max-width:840px;margin:0 auto}
+.res-hero{text-align:center;padding:34px 28px;margin-bottom:22px}
+.s-ring{width:116px;height:116px;border-radius:50%;background:conic-gradient(var(--e5) 0% calc(var(--pct)*1%),var(--e1) calc(var(--pct)*1%) 100%);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;position:relative}
+.s-ring::before{content:'';position:absolute;width:84px;height:84px;border-radius:50%;background:#fff}
+.s-pct{position:relative;z-index:1;font-size:1.45rem;font-weight:900;color:var(--e9)}
+.res-hero h2{font-size:1.5rem;font-weight:900;color:var(--e9);margin-bottom:5px}
+.cls{display:inline-block;padding:5px 16px;border-radius:20px;font-size:.82rem;font-weight:700;margin-bottom:14px}
+.res-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.rst{background:var(--e0);border-radius:11px;padding:13px;text-align:center}
+.rst .rl{font-size:.67rem;text-transform:uppercase;letter-spacing:.4px;color:var(--txtl);margin-bottom:3px}
+.rst .rv{font-size:1.35rem;font-weight:800}
+.rc{color:var(--e7)}.rw{color:var(--red)}.ru{color:var(--warn)}
+.rev-list{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.rev-item{padding:20px 22px}
+.ri-hdr{display:flex;align-items:flex-start;gap:9px;margin-bottom:9px}
+.ri-q{font-size:.9rem;font-weight:600;color:var(--e9);line-height:1.6}
+.ri-n{color:var(--txtl);font-weight:700}
+.ri-st{font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:11px;white-space:nowrap;flex-shrink:0;margin-left:auto}
+.ri-st.c{background:var(--e1);color:var(--e8)}
+.ri-st.w{background:rgba(220,38,38,.1);color:var(--red)}
+.ri-st.u{background:#fef3c7;color:#92400e}
+.ri-opts{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.ri-opt{padding:8px 12px;border-radius:8px;font-size:.85rem;display:flex;align-items:center;gap:7px}
+.ri-opt.c{background:rgba(16,185,129,.12);border:1px solid var(--e4);color:var(--e8)}
+.ri-opt.w{background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.3);color:var(--reddk)}
+.ri-opt.n{background:var(--e0);border:1px solid var(--gb);color:var(--txt)}
+.ri-ic{font-size:.78rem;flex-shrink:0}
+.ri-exp{background:rgba(251,191,36,.1);border-left:3px solid var(--warn);padding:9px 12px;border-radius:0 7px 7px 0;font-size:.8rem;color:#78350f;line-height:1.55}
+#expiredBanner{display:none;background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.3);color:var(--reddk);padding:12px 18px;border-radius:9px;font-size:.85rem;margin-bottom:14px;text-align:center;font-weight:600}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+  .exam-grid{grid-template-columns:1fr}
+  .dash{position:static;order:-1;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .timer-b,.btn-fin,.pal-sec{grid-column:span 2}
+  .pal-leg{display:none}
+  .q-card{padding:18px}
+  .nav-row{flex-wrap:wrap;gap:10px}
+  .nav-row .sp{display:none}
+  .btn-nav{flex:1 1 calc(50% - 5px);min-width:0;padding:11px 12px;font-size:.84rem}
+}
+@media(max-width:420px){
+  .hdr{padding:12px 14px}
+  .hdr-t h1{font-size:.95rem}
+  .q-card{padding:16px}
+  .q-txt{font-size:.96rem;line-height:1.55}
+  .opt{padding:11px 12px;gap:10px}
+  .btn-nav{font-size:.8rem;padding:10px}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-logo" id="logoTrigger" onclick="logoTap()" style="cursor:default;user-select:none">E</div>
+  <div class="hdr-t">
+    <h1>Emerald Digital Academy Premium CBT</h1>
+    <p>Powered by Emerald Digital Academy &amp; Team Catalyst &bull; Created by Suleiman Hamza</p>
+  </div>
+</header>
+
+<!-- LOCK -->
+<div id="lockWrap">
+  <div class="glass lock-card">
+    <div class="lock-icon">🔒</div>
+    <h2 id="lockTitle">Session Locked</h2>
+    <p id="lockMsg">This CBT session is currently unavailable.</p>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="loginWrap">
+  <div class="glass login-card">
+    <h2>Candidate Login</h2>
+    <p class="sub">Administration Officers Examination<br>Enter your details carefully to begin.</p>
+    <div class="err" id="errBox"></div>
+    <div class="fg"><label>Full Name</label><input id="iName" type="text" placeholder="Enter your full name" autocomplete="off"></div>
+    <div class="fg"><label>Session Password</label><input id="iPass" type="password" placeholder="Enter session password"></div>
+    <div class="fg">
+      <label>Grade Level</label>
+      <select id="iGrade">
+        <option value="">— Select Grade Level —</option>
+        <option value="GL7-10">GL 7–10</option>
+        <option value="GL12-14">GL 12–14</option>
+        <option value="GL15-16">GL 15–16</option>
+      </select>
+    </div>
+    <button class="btn btn-p" onclick="startExam()">▶ Start Examination</button>
+    <div class="login-ft">Administration Officers CBT &bull; Emerald Digital Academy</div>
+  </div>
+</div>
+
+<!-- EXAM -->
+<div id="examWrap">
+  <div class="exam-grid">
+    <div class="q-col">
+      <div class="glass q-card">
+        <div class="q-meta">
+          <span class="q-badge" id="qBadge">Question</span>
+          <span class="q-badge" id="glBadge" style="background:#d1fae5"></span>
+        </div>
+        <div class="q-txt" id="qTxt"></div>
+        <div class="opts" id="optsList"></div>
+      </div>
+      <div class="nav-row">
+        <button class="btn-nav" id="btnPrev" onclick="nav(-1)" disabled>← Previous</button>
+        <span class="sp"></span>
+        <button class="btn-nav" id="btnNext" onclick="nav(1)">Next →</button>
+      </div>
+    </div>
+    <div class="glass dash">
+      <div class="dbadge"><div class="lb">Candidate</div><div class="vl" id="dName">—</div></div>
+      <div class="dbadge"><div class="lb">Grade Level</div><div class="vl" id="dGrade">—</div></div>
+      <div class="dbadge"><div class="lb">Answered</div><div class="vl" id="dProg">0 / 70</div></div>
+      <div class="dbadge timer-b" id="timerB"><div class="lb">Time Remaining</div><div class="vl" id="timerD">25:00</div></div>
+      <button class="btn btn-d btn-fin" onclick="confirmSubmit()">🏁 Finish Exam</button>
+      <div class="pal-sec">
+        <h4>Question Palette</h4>
+        <div class="pal-grid" id="palGrid"></div>
+        <div class="pal-leg">
+          <div class="leg-i"><div class="ldot d-gy"></div>Not Visited</div>
+          <div class="leg-i"><div class="ldot d-ye"></div>Visited</div>
+          <div class="leg-i"><div class="ldot d-gr"></div>Answered</div>
+          <div class="leg-i"><div class="ldot d-bl"></div>Current</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEW -->
+<div id="reviewWrap">
+  <div class="rev-inner">
+    <div id="expiredBanner">⏰ Review window has expired. Results shown for reference only.</div>
+    <div class="glass res-hero">
+      <div class="s-ring" id="sRing"><span class="s-pct" id="sPct">0%</span></div>
+      <h2 id="resName"></h2>
+      <div class="cls" id="clsBadge"></div>
+      <div class="res-stats">
+        <div class="rst"><div class="rl">Correct</div><div class="rv rc" id="rsC">0</div></div>
+        <div class="rst"><div class="rl">Wrong</div><div class="rv rw" id="rsW">0</div></div>
+        <div class="rst"><div class="rl">Unanswered</div><div class="rv ru" id="rsU">0</div></div>
+      </div>
+    </div>
+    <div class="rev-list" id="revList"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="m-ov" id="modal">
+  <div class="m-card">
+    <h3>Submit Examination?</h3>
+    <p class="m-sub">Please review your progress before final submission.</p>
+    <div class="m-stats">
+      <div class="mst"><div class="ml">Total Qs</div><div class="mv" id="mTot">70</div></div>
+      <div class="mst"><div class="ml">Answered</div><div class="mv" id="mAns">0</div></div>
+      <div class="mst"><div class="ml">Unanswered</div><div class="mv wr" id="mUns">70</div></div>
+      <div class="mst"><div class="ml">Time Left</div><div class="mv" id="mTime">—</div></div>
+    </div>
+    <div class="m-acts">
+      <button class="btn btn-o" onclick="closeModal()">Return to Exam</button>
+      <button class="btn btn-d" onclick="submitExam()">Submit Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="m-ov" id="adminModal">
+  <div class="m-card" style="max-width:480px;text-align:left">
+    <h3>🔑 Admin Panel</h3>
+    <p class="m-sub">Live data stored on this device.</p>
+    <div id="adminBody" style="font-size:.85rem;color:var(--txt);line-height:1.7;max-height:50vh;overflow:auto;background:var(--e0);border-radius:9px;padding:12px 14px;margin-bottom:16px"></div>
+    <div class="m-acts">
+      <button class="btn btn-o" onclick="closeAdminModal()">Close</button>
+      <button class="btn btn-d" onclick="adminResetAttempt()">Reset Attempt</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// CONFIG — edit for live mode
+// ═══════════════════════════════════════════
+const CFG = {
+  mode: 'LIVE',            // 'TEST' or 'LIVE'
+  password: 'admin2025',
+  adminPassword: 'EmeraldAdmin#2026',  // CHANGE THIS to your own secret admin password
+  examStartTime:  '2026-06-27T20:30:00',    // ISO string e.g. '2025-09-01T09:00:00'  (LIVE only)
+  examHardCutoff: '2026-06-29T20:55:00',    // ISO string e.g. '2025-09-01T11:00:00'  (LIVE only)
+  durationMins: 25,
+  reviewMins: 30,
+  totalQs: 70,
+};
+
+// ═══════════════════════════════════════════
+// ALL QUESTIONS (200 total)
+// ═══════════════════════════════════════════
+const ALL_QS = [{"id": 1, "gl": "GL7-10", "q": "Which arm of government is responsible for day-to-day administration?", "a": "Executive", "o": ["Legislature", "Judiciary", "Executive", "Traditional Council"]}, {"id": 2, "gl": "GL7-10", "q": "An officer receives a memo requiring urgent action. What should be done first?", "a": "Read and understand the contents", "o": ["Ignore it", "Read and understand the contents", "Forward it without reading", "Archive it"]}, {"id": 3, "gl": "GL7-10", "q": "Which document governs conduct and conditions of service in the Federal Public Service?", "a": "Public Service Rules", "o": ["Labour Act", "Constitution only", "Public Service Rules", "Criminal Code"]}, {"id": 4, "gl": "GL7-10", "q": "A staff member arrives late consistently. The supervisor should first:", "a": "Counsel the officer", "o": ["Terminate appointment", "Report to Police", "Counsel the officer", "Suspend salary"]}, {"id": 5, "gl": "GL7-10", "q": "What is the full meaning of MDA?", "a": "Ministries, Departments and Agencies", "o": ["Ministry of Domestic Affairs", "Ministries, Departments and Agencies", "Ministry of Defence Administration", "Management Development Agency"]}, {"id": 6, "gl": "GL7-10", "q": "Which officer is the Accounting Officer of a Federal Ministry?", "a": "Permanent Secretary", "o": ["Minister", "Director", "Permanent Secretary", "Auditor-General"]}, {"id": 7, "gl": "GL7-10", "q": "A file is marked \"Confidential.\" Who should access it?", "a": "Authorized officers only", "o": ["Anybody in the office", "Authorized officers only", "Visitors", "Contractors"]}, {"id": 8, "gl": "GL7-10", "q": "What is the primary purpose of records management?", "a": "Preservation and retrieval of information", "o": ["Decoration", "Entertainment", "Preservation and retrieval of information", "Storage of furniture"]}, {"id": 9, "gl": "GL7-10", "q": "Which of the following is an example of official correspondence?", "a": "Government circular", "o": ["Wedding invitation", "Personal letter", "Government circular", "Greeting card"]}, {"id": 10, "gl": "GL7-10", "q": "An officer notices an error in an official report. The officer should:", "a": "Correct it through proper procedure", "o": ["Ignore it", "Correct it through proper procedure", "Destroy the report", "Blame another officer"]}, {"id": 11, "gl": "GL7-10", "q": "The Federal Civil Service operates under which system of government?", "a": "Presidential", "o": ["Parliamentary", "Monarchical", "Presidential", "Military"]}, {"id": 12, "gl": "GL7-10", "q": "A citizen requests information from a public institution under the FOI Act. The institution should:", "a": "Consider and process the request according to law", "o": ["Automatically reject it", "Consider and process the request according to law", "Demand a bribe", "Ignore the request"]}, {"id": 13, "gl": "GL7-10", "q": "Which of these promotes transparency?", "a": "Accountability", "o": ["Concealing records", "Selective reporting", "Accountability", "Favoritism"]}, {"id": 14, "gl": "GL7-10", "q": "A newly posted Administrative Officer should first:", "a": "Study the duties and procedures of the unit", "o": ["Rearrange offices", "Study the duties and procedures of the unit", "Request transfer", "Approve expenditures"]}, {"id": 15, "gl": "GL7-10", "q": "What is the official language of government business in Nigeria?", "a": "English", "o": ["Hausa", "Yoruba", "English", "French"]}, {"id": 16, "gl": "GL7-10", "q": "An officer receives a gift from a contractor seeking a contract. The officer should:", "a": "Decline and report appropriately", "o": ["Accept secretly", "Sell it", "Decline and report appropriately", "Share with colleagues"]}, {"id": 17, "gl": "GL7-10", "q": "Which document contains detailed guidance on government administration?", "a": "Civil Service Handbook", "o": ["Civil Service Handbook", "School Curriculum", "Penal Code", "Electoral Act"]}, {"id": 18, "gl": "GL7-10", "q": "The main purpose of filing is:", "a": "To facilitate retrieval of documents", "o": ["To occupy cabinets", "To facilitate retrieval of documents", "To increase workload", "To avoid work"]}, {"id": 19, "gl": "GL7-10", "q": "A meeting is scheduled for 10:00 a.m. What is the best administrative practice?", "a": "Arrive before commencement", "o": ["Arrive late", "Attend only if invited twice", "Arrive before commencement", "Send apologies without reason"]}, {"id": 20, "gl": "GL7-10", "q": "Which of these is NOT a public service value?", "a": "Nepotism", "o": ["Integrity", "Accountability", "Transparency", "Nepotism"]}, {"id": 21, "gl": "GL7-10", "q": "The head of the Federal Civil Service is the:", "a": "Head of the Civil Service of the Federation", "o": ["Secretary to the Government", "President", "Head of the Civil Service of the Federation", "Senate President"]}, {"id": 22, "gl": "GL7-10", "q": "A staff member misplaces an important file. The first action should be:", "a": "Report immediately through official channels", "o": ["Panic", "Report immediately through official channels", "Destroy related files", "Blame others"]}, {"id": 23, "gl": "GL7-10", "q": "Which of the following is a function of supervision?", "a": "Monitoring performance", "o": ["Monitoring performance", "Selling products", "Conducting elections", "Collecting taxes"]}, {"id": 24, "gl": "GL7-10", "q": "Government policies are primarily implemented by:", "a": "Civil servants", "o": ["Traditional rulers", "Civil servants", "Contractors", "Political parties"]}, {"id": 25, "gl": "GL7-10", "q": "An Administrative Officer discovers duplicate payments. The officer should:", "a": "Report through appropriate channels", "o": ["Ignore them", "Report through appropriate channels", "Hide the records", "Approve more payments"]}, {"id": 26, "gl": "GL7-10", "q": "Which is an example of an Extra-Ministerial Department?", "a": "Federal Civil Service Commission", "o": ["Federal Civil Service Commission", "Local Market Association", "Political Party Office", "Cooperative Society"]}, {"id": 27, "gl": "GL7-10", "q": "Official files should be arranged:", "a": "Systematically", "o": ["Randomly", "By personal preference", "Systematically", "Alphabetically only"]}, {"id": 28, "gl": "GL7-10", "q": "A supervisor delegates a task. Responsibility for supervision remains with:", "a": "The supervisor", "o": ["Nobody", "The delegated officer only", "The supervisor", "The messenger"]}, {"id": 29, "gl": "GL7-10", "q": "Which of these is essential for effective communication?", "a": "Clarity", "o": ["Clarity", "Rumour", "Bias", "Assumption"]}, {"id": 30, "gl": "GL7-10", "q": "A member of staff requests annual leave. Approval should be based on:", "a": "Established rules", "o": ["Personal friendship", "Established rules", "Political affiliation", "Religion"]}, {"id": 31, "gl": "GL7-10", "q": "What does HR stand for?", "a": "Human Resources", "o": ["Human Resources", "High Regulation", "Human Relations Board", "Headquarters Register"]}, {"id": 32, "gl": "GL7-10", "q": "An officer handling sensitive data should:", "a": "Protect confidentiality", "o": ["Share freely", "Protect confidentiality", "Publish online", "Discuss publicly"]}, {"id": 33, "gl": "GL7-10", "q": "Which document provides authority for government expenditure?", "a": "Appropriation Act", "o": ["Appropriation Act", "Newspaper", "Circular Letter", "Staff Register"]}, {"id": 34, "gl": "GL7-10", "q": "A citizen complains about poor service delivery. The appropriate response is:", "a": "Address it professionally", "o": ["Ignore the complaint", "Address it professionally", "Threaten the complainant", "Refer to unrelated office"]}, {"id": 35, "gl": "GL7-10", "q": "Which quality is most important for an Administrative Officer?", "a": "Competence", "o": ["Dishonesty", "Competence", "Partiality", "Indifference"]}, {"id": 36, "gl": "GL7-10", "q": "A file requiring urgent attention is marked \"Immediate.\" What should be done?", "a": "Attend to it promptly", "o": ["Keep it pending", "Attend to it promptly", "Archive it", "Send it home"]}, {"id": 37, "gl": "GL7-10", "q": "The purpose of minutes of meeting is to:", "a": "Record decisions and discussions", "o": ["Record decisions and discussions", "Entertain staff", "Advertise products", "Prepare salaries"]}, {"id": 38, "gl": "GL7-10", "q": "Which office coordinates the Federal Civil Service?", "a": "Office of the Head of the Civil Service of the Federation", "o": ["Office of the Head of the Civil Service of the Federation", "Local Government Council", "State Assembly", "Traditional Council"]}, {"id": 39, "gl": "GL7-10", "q": "An officer receives conflicting instructions. The officer should:", "a": "Seek clarification", "o": ["Guess", "Seek clarification", "Ignore both", "Act independently"]}, {"id": 40, "gl": "GL7-10", "q": "Public officers are expected to demonstrate:", "a": "Integrity", "o": ["Integrity", "Corruption", "Favoritism", "Bias"]}, {"id": 41, "gl": "GL7-10", "q": "Which of the following best describes accountability?", "a": "Being answerable for actions", "o": ["Avoiding responsibility", "Being answerable for actions", "Hiding records", "Passing blame"]}, {"id": 42, "gl": "GL7-10", "q": "An officer notices fraud indicators in procurement documents. The officer should:", "a": "Report appropriately", "o": ["Ignore them", "Report appropriately", "Destroy evidence", "Approve payment"]}, {"id": 43, "gl": "GL7-10", "q": "The main objective of government records is:", "a": "Historical and administrative reference", "o": ["Historical and administrative reference", "Decoration", "Public entertainment", "Political campaigns"]}, {"id": 44, "gl": "GL7-10", "q": "A public servant should avoid:", "a": "Conflict of interest", "o": ["Professionalism", "Transparency", "Conflict of interest", "Teamwork"]}, {"id": 45, "gl": "GL7-10", "q": "Which of these is a communication barrier?", "a": "Noise", "o": ["Clear language", "Feedback", "Noise", "Understanding"]}, {"id": 46, "gl": "GL7-10", "q": "A new officer seeks guidance on office procedures. The best reference is:", "a": "Civil Service Handbook", "o": ["Civil Service Handbook", "Story book", "Newspaper", "Magazine"]}, {"id": 47, "gl": "GL7-10", "q": "Government business should be conducted with:", "a": "Transparency and accountability", "o": ["Secrecy only", "Transparency and accountability", "Personal discretion", "Political loyalty"]}, {"id": 48, "gl": "GL7-10", "q": "An officer is assigned responsibility beyond current competence. The officer should:", "a": "Seek guidance and training", "o": ["Refuse immediately", "Seek guidance and training", "Ignore the task", "Delegate without approval"]}, {"id": 49, "gl": "GL7-10", "q": "Which of the following is an element of good governance?", "a": "Rule of Law", "o": ["Corruption", "Opacity", "Rule of Law", "Nepotism"]}, {"id": 50, "gl": "GL7-10", "q": "A successful Administrative Officer is expected to be:", "a": "Efficient and ethical", "o": ["Efficient and ethical", "Biased and influential", "Secretive and rigid", "Political and partisan"]}, {"id": 51, "gl": "GL7-10", "q": "Which of the following is a key responsibility of an Administrative Officer?", "a": "Policy implementation support", "o": ["Law making", "Policy implementation support", "Judicial adjudication", "Electoral supervision"]}, {"id": 52, "gl": "GL7-10", "q": "A staff member refuses to comply with lawful instructions. This may constitute:", "a": "Misconduct", "o": ["Innovation", "Misconduct", "Promotion", "Delegation"]}, {"id": 53, "gl": "GL7-10", "q": "The process of arranging records for easy retrieval is called:", "a": "Filing", "o": ["Filing", "Auditing", "Budgeting", "Procurement"]}, {"id": 54, "gl": "GL7-10", "q": "An officer receives an official letter intended for another department. The officer should:", "a": "Redirect it appropriately", "o": ["Ignore it", "Redirect it appropriately", "Destroy it", "Keep it"]}, {"id": 55, "gl": "GL7-10", "q": "Which quality strengthens teamwork?", "a": "Cooperation", "o": ["Distrust", "Cooperation", "Rivalry", "Isolation"]}, {"id": 56, "gl": "GL7-10", "q": "Government circulars are issued mainly to:", "a": "Communicate official policies and instructions", "o": ["Advertise products", "Communicate official policies and instructions", "Promote politics", "Recruit contractors"]}, {"id": 57, "gl": "GL7-10", "q": "A supervisor notices declining staff performance. The most appropriate first action is:", "a": "Investigate causes and provide guidance", "o": ["Dismiss everyone", "Investigate causes and provide guidance", "Close the unit", "Reduce salaries"]}, {"id": 58, "gl": "GL7-10", "q": "Which of the following is a form of written communication?", "a": "Circular", "o": ["Circular", "Gesture", "Facial expression", "Body language"]}, {"id": 59, "gl": "GL7-10", "q": "Public funds must be used:", "a": "For official purposes only", "o": ["For official purposes only", "For personal emergencies", "At management discretion", "For political activities"]}, {"id": 60, "gl": "GL7-10", "q": "An officer who intentionally leaks confidential information may face:", "a": "Disciplinary action", "o": ["Commendation", "Promotion", "Disciplinary action", "Leave approval"]}, {"id": 61, "gl": "GL7-10", "q": "Which of the following is a leadership skill?", "a": "Decision-making", "o": ["Decision-making", "Gossiping", "Procrastination", "Bias"]}, {"id": 62, "gl": "GL7-10", "q": "A visitor arrives without an appointment requesting sensitive information. The officer should:", "a": "Verify authorization before disclosure", "o": ["Release it immediately", "Verify authorization before disclosure", "Give partial information", "Refer to another visitor"]}, {"id": 63, "gl": "GL7-10", "q": "The purpose of delegation is to:", "a": "Improve efficiency and workflow", "o": ["Avoid responsibility", "Improve efficiency and workflow", "Reduce accountability", "Eliminate supervision"]}, {"id": 64, "gl": "GL7-10", "q": "Which document records attendance at meetings?", "a": "Attendance register", "o": ["Visitor's register", "Attendance register", "Nominal roll", "Vote book"]}, {"id": 65, "gl": "GL7-10", "q": "An officer handling procurement documents must demonstrate:", "a": "Impartiality", "o": ["Impartiality", "Favoritism", "Bias", "Secrecy from authorized officers"]}, {"id": 66, "gl": "GL7-10", "q": "Which office generally manages personnel matters?", "a": "Human Resources Unit", "o": ["Human Resources Unit", "Security Unit", "Works Department", "Store Section"]}, {"id": 67, "gl": "GL7-10", "q": "A file should be closed when:", "a": "It becomes old and inactive according to procedure", "o": ["It becomes old and inactive according to procedure", "It is full of papers only", "The officer retires", "A new director arrives"]}, {"id": 68, "gl": "GL7-10", "q": "Which of these is NOT an official record?", "a": "Personal shopping list", "o": ["Circular", "Memo", "Personal shopping list", "Report"]}, {"id": 69, "gl": "GL7-10", "q": "An officer notices a discrepancy in official data. The best response is:", "a": "Correct or report through proper channels", "o": ["Correct or report through proper channels", "Ignore it", "Hide it", "Delete records"]}, {"id": 70, "gl": "GL7-10", "q": "Public service ethics require:", "a": "Fairness", "o": ["Fairness", "Nepotism", "Tribalism", "Political favoritism"]}, {"id": 71, "gl": "GL12-14", "q": "Which document provides detailed operational guidance complementing Public Service Rules?", "a": "Civil Service Handbook", "o": ["Electoral Guidelines", "Civil Service Handbook", "Party Constitution", "Criminal Procedure Act"]}, {"id": 72, "gl": "GL12-14", "q": "A director delegates preparation of a report but discovers serious errors. Accountability primarily remains with:", "a": "The director", "o": ["The typist", "Nobody", "The director", "The messenger"]}, {"id": 73, "gl": "GL12-14", "q": "The Freedom of Information Act primarily promotes:", "a": "Access to public information", "o": ["Access to public information", "Staff promotion", "Political campaigns", "Procurement planning"]}, {"id": 74, "gl": "GL12-14", "q": "A citizen submits a request for information. Before responding, the institution should:", "a": "Verify the request in accordance with legal requirements", "o": ["Verify the request in accordance with legal requirements", "Destroy records", "Demand political affiliation", "Seek media approval"]}, {"id": 75, "gl": "GL12-14", "q": "Which of the following best supports transparency in public administration?", "a": "Open record management systems", "o": ["Open record management systems", "Hidden approvals", "Informal payments", "Oral-only decisions"]}, {"id": 76, "gl": "GL12-14", "q": "A supervisor discovers two staff members performing overlapping duties causing inefficiency. The best response is:", "a": "Clarify responsibilities", "o": ["Ignore the situation", "Clarify responsibilities", "Punish both immediately", "Transfer both officers"]}, {"id": 77, "gl": "GL12-14", "q": "In office management, prioritization helps:", "a": "Improve productivity", "o": ["Increase confusion", "Delay assignments", "Improve productivity", "Reduce accountability"]}, {"id": 78, "gl": "GL12-14", "q": "Which of the following is an example of upward communication?", "a": "Officer to Director", "o": ["Director to Officer", "Officer to Director", "Government to Citizens", "Circular to Departments"]}, {"id": 79, "gl": "GL12-14", "q": "A public officer is asked to process a transaction involving a close relative. The officer should:", "a": "Declare potential conflict of interest", "o": ["Proceed secretly", "Declare potential conflict of interest", "Ignore procedures", "Approve immediately"]}, {"id": 80, "gl": "GL12-14", "q": "Which record is most useful for tracking movement of files?", "a": "File movement register", "o": ["Attendance register", "File movement register", "Cash book", "Vote book"]}, {"id": 81, "gl": "GL12-14", "q": "An officer repeatedly misses deadlines. The supervisor should:", "a": "Identify causes and implement corrective measures", "o": ["Ignore the trend", "Identify causes and implement corrective measures", "Destroy records", "Recommend immediate promotion"]}, {"id": 82, "gl": "GL12-14", "q": "Which of these is an important component of performance management?", "a": "Goal setting", "o": ["Goal setting", "Favoritism", "Rumour sharing", "Political patronage"]}, {"id": 83, "gl": "GL12-14", "q": "A meeting agenda is primarily used to:", "a": "Guide discussion topics", "o": ["Record minutes", "Guide discussion topics", "Prepare salaries", "Approve promotions"]}, {"id": 84, "gl": "GL12-14", "q": "Public service accountability means:", "a": "Being answerable for decisions and actions", "o": ["Avoiding responsibility", "Being answerable for decisions and actions", "Following personal preferences", "Delegating blame"]}, {"id": 85, "gl": "GL12-14", "q": "A ministry discovers unauthorized expenditure. The immediate concern should be:", "a": "Ensuring investigation and compliance", "o": ["Ensuring investigation and compliance", "Concealing evidence", "Ignoring findings", "Issuing press releases only"]}, {"id": 86, "gl": "GL12-14", "q": "Which of the following enhances institutional memory?", "a": "Proper documentation", "o": ["Proper documentation", "Verbal instructions only", "Staff gossip", "Informal discussions"]}, {"id": 87, "gl": "GL12-14", "q": "A manager assigns tasks according to staff strengths. This demonstrates:", "a": "Resource optimization", "o": ["Resource optimization", "Bias", "Favoritism", "Weak supervision"]}, {"id": 88, "gl": "GL12-14", "q": "Which communication method provides the strongest documentary evidence?", "a": "Official written correspondence", "o": ["Telephone discussion", "Verbal instruction", "Official written correspondence", "Informal conversation"]}, {"id": 89, "gl": "GL12-14", "q": "An Administrative Officer receives conflicting policy interpretations from two units. The best action is:", "a": "Escalate for clarification", "o": ["Choose randomly", "Escalate for clarification", "Ignore both", "Delay indefinitely"]}, {"id": 90, "gl": "GL12-14", "q": "Which of the following best describes coordination?", "a": "Aligning efforts toward common objectives", "o": ["Aligning efforts toward common objectives", "Delegating all duties", "Centralizing authority completely", "Avoiding communication"]}, {"id": 91, "gl": "GL12-14", "q": "An officer handling personnel records should prioritize:", "a": "Confidentiality and accuracy", "o": ["Confidentiality and accuracy", "Political interests", "Public disclosure", "Personal convenience"]}, {"id": 92, "gl": "GL12-14", "q": "Which management function involves comparing actual performance with expected results?", "a": "Controlling", "o": ["Planning", "Organizing", "Controlling", "Staffing"]}, {"id": 93, "gl": "GL12-14", "q": "A public servant receives instructions that appear inconsistent with established regulations. The servant should:", "a": "Seek clarification through appropriate channels", "o": ["Obey blindly", "Seek clarification through appropriate channels", "Ignore regulations", "Publicly criticize management"]}, {"id": 94, "gl": "GL12-14", "q": "Effective supervision requires:", "a": "Monitoring and guidance", "o": ["Monitoring and guidance", "Intimidation", "Excessive control", "Isolation"]}, {"id": 95, "gl": "GL12-14", "q": "Which document formally communicates decisions taken at meetings?", "a": "Approved Minutes", "o": ["Attendance Sheet", "Circular", "Approved Minutes", "Memo Pad"]}, {"id": 96, "gl": "GL12-14", "q": "A ministry experiences delays in processing files. The most likely administrative solution is:", "a": "Workflow review and process improvement", "o": ["Workflow review and process improvement", "More paperwork", "Restrict communication", "Eliminate filing systems"]}, {"id": 97, "gl": "GL12-14", "q": "Public confidence in government institutions is strengthened by:", "a": "Transparency and accountability", "o": ["Transparency and accountability", "Secrecy and favoritism", "Political patronage", "Informal arrangements"]}, {"id": 98, "gl": "GL12-14", "q": "Which of the following is a key principle of good governance?", "a": "Rule of Law", "o": ["Rule of Law", "Nepotism", "Patronage", "Tribalism"]}, {"id": 99, "gl": "GL12-14", "q": "A supervisor discovers that important records are being stored without classification. The best response is:", "a": "Establish a proper records management system", "o": ["Establish a proper records management system", "Ignore the issue", "Destroy old files", "Restrict access to all staff"]}, {"id": 100, "gl": "GL12-14", "q": "An effective Administrative Officer is expected to:", "a": "Demonstrate professionalism, integrity, and efficiency", "o": ["Demonstrate professionalism, integrity, and efficiency", "Prioritize personal interests", "Avoid accountability", "Depend entirely on subordinates"]}, {"id": 101, "gl": "GL12-14", "q": "Under the Public Service Rules, an officer appointed on probation is expected to:", "a": "Undergo the prescribed probation period before confirmation", "o": ["Be confirmed immediately", "Undergo the prescribed probation period before confirmation", "Serve indefinitely", "Be promoted automatically"]}, {"id": 102, "gl": "GL12-14", "q": "A newly recruited officer fails to meet confirmation requirements after the probation period. The appropriate action is:", "a": "Extension or termination according to rules", "o": ["Automatic promotion", "Confirmation without assessment", "Extension or termination according to rules", "Transfer to another MDA"]}, {"id": 103, "gl": "GL12-14", "q": "Which of the following is the strongest safeguard against fraud in public administration?", "a": "Segregation of duties", "o": ["Segregation of duties", "Trust alone", "Verbal approvals", "Staff friendship"]}, {"id": 104, "gl": "GL12-14", "q": "A Director discovers that one officer initiates, approves, and processes payments. This situation creates:", "a": "Conflict of responsibility and control risk", "o": ["Efficiency", "Conflict of responsibility and control risk", "Better accountability", "Staff motivation"]}, {"id": 105, "gl": "GL12-14", "q": "The primary objective of internal control is to:", "a": "Safeguard resources and ensure compliance", "o": ["Delay work", "Safeguard resources and ensure compliance", "Increase bureaucracy", "Restrict communication"]}, {"id": 106, "gl": "GL12-14", "q": "An officer intentionally alters official records. This may constitute:", "a": "Serious misconduct", "o": ["Innovation", "Serious misconduct", "Delegation", "Routine correction"]}, {"id": 107, "gl": "GL12-14", "q": "Which of the following best supports evidence-based decision-making?", "a": "Verified data", "o": ["Verified data", "Assumptions", "Rumours", "Personal opinions"]}, {"id": 108, "gl": "GL12-14", "q": "A Ministry receives an FOI request involving exempt information. The institution should:", "a": "Process the request according to legal exemptions", "o": ["Release everything", "Process the request according to legal exemptions", "Destroy records", "Ignore the applicant"]}, {"id": 109, "gl": "GL12-14", "q": "An officer handling procurement receives pressure from a superior to bypass procedures. The officer should:", "a": "Follow due process and applicable regulations", "o": ["Comply immediately", "Follow due process and applicable regulations", "Ignore procurement rules", "Delegate responsibility"]}, {"id": 110, "gl": "GL12-14", "q": "The most important reason for keeping accurate records is:", "a": "Accountability and continuity", "o": ["Office decoration", "Accountability and continuity", "Personal convenience", "Tradition"]}, {"id": 111, "gl": "GL12-14", "q": "A department consistently exceeds budget provisions. This indicates weakness in:", "a": "Financial planning and control", "o": ["Financial planning and control", "Filing systems", "Recruitment", "Communication"]}, {"id": 112, "gl": "GL12-14", "q": "Which document legally authorizes government expenditure?", "a": "Appropriation Act", "o": ["Gazette only", "Appropriation Act", "Circular only", "Attendance Register"]}, {"id": 113, "gl": "GL12-14", "q": "A public officer awards a contract to a company owned by a close relative without disclosure. This is primarily:", "a": "Conflict of interest", "o": ["Efficiency", "Conflict of interest", "Delegation", "Transparency"]}, {"id": 114, "gl": "GL12-14", "q": "In records management, indexing primarily assists:", "a": "Retrieval of information", "o": ["Retrieval of information", "Budget preparation", "Procurement planning", "Salary administration"]}, {"id": 115, "gl": "GL12-14", "q": "A manager delegates authority but retains responsibility. This principle is known as:", "a": "Accountability", "o": ["Centralization", "Accountability", "Span of control", "Coordination"]}, {"id": 116, "gl": "GL12-14", "q": "Which of the following best demonstrates transparency?", "a": "Publishing approved information openly", "o": ["Publishing approved information openly", "Concealing decisions", "Restricting access unnecessarily", "Selective disclosure"]}, {"id": 117, "gl": "GL12-14", "q": "A supervisor notices repeated procedural violations. The most appropriate action is:", "a": "Apply corrective and disciplinary measures as appropriate", "o": ["Ignore them", "Apply corrective and disciplinary measures as appropriate", "Transfer responsibility", "Reduce reporting requirements"]}, {"id": 118, "gl": "GL12-14", "q": "Effective records classification primarily ensures:", "a": "Better storage and retrieval", "o": ["Better storage and retrieval", "Increased paperwork", "Reduced accountability", "Limited supervision"]}, {"id": 119, "gl": "GL12-14", "q": "Which management function comes first?", "a": "Planning", "o": ["Staffing", "Controlling", "Planning", "Reporting"]}, {"id": 120, "gl": "GL12-14", "q": "A Ministry introduces performance targets for staff. The primary purpose is to:", "a": "Measure and improve performance", "o": ["Measure and improve performance", "Increase paperwork", "Reduce accountability", "Avoid supervision"]}, {"id": 121, "gl": "GL12-14", "q": "A file marked “Secret” is left unattended in a public area. The greatest risk is:", "a": "Unauthorized disclosure", "o": ["Administrative convenience", "Unauthorized disclosure", "Better communication", "Faster processing"]}, {"id": 122, "gl": "GL12-14", "q": "Which of the following is most critical during a handover process?", "a": "Comprehensive documentation", "o": ["Comprehensive documentation", "Personal opinions", "Informal discussions", "Verbal briefings only"]}, {"id": 123, "gl": "GL12-14", "q": "An officer refuses lawful instructions from a supervisor without justification. This may amount to:", "a": "Insubordination", "o": ["Professional judgment", "Insubordination", "Innovation", "Coordination"]}, {"id": 124, "gl": "GL12-14", "q": "The purpose of an audit trail is to:", "a": "Track actions and transactions", "o": ["Track actions and transactions", "Increase expenditure", "Reduce accountability", "Eliminate supervision"]}, {"id": 125, "gl": "GL12-14", "q": "An officer discovers duplicate vendor payments. The immediate priority should be:", "a": "Investigation and recovery process", "o": ["Investigation and recovery process", "File closure", "Public announcement", "Transfer of staff"]}, {"id": 126, "gl": "GL12-14", "q": "Which principle ensures fairness in recruitment?", "a": "Merit", "o": ["Merit", "Nepotism", "Tribal preference", "Patronage"]}, {"id": 127, "gl": "GL12-14", "q": "A Ministry repeatedly loses files. The most appropriate administrative response is:", "a": "Strengthen records management controls", "o": ["Strengthen records management controls", "Reduce documentation", "Ignore incidents", "Replace furniture"]}, {"id": 128, "gl": "GL12-14", "q": "Which of the following is a key objective of the Public Procurement framework?", "a": "Transparency and value for money", "o": ["Transparency and value for money", "Political influence", "Delayed service delivery", "Restricted competition"]}, {"id": 129, "gl": "GL12-14", "q": "An officer deliberately provides false information in an official report. This undermines:", "a": "Integrity", "o": ["Integrity", "Delegation", "Coordination", "Planning"]}, {"id": 130, "gl": "GL12-14", "q": "A Director receives a procurement recommendation that satisfies technical requirements but violates approval thresholds. What should happen?", "a": "Approval should proceed", "o": ["Approval should proceed", "Approval should be withheld pending compliance with the appropriate threshold", "Ignore the threshold", "Approve verbally"]}, {"id": 131, "gl": "GL12-14", "q": "A Ministry discovers that expenditure was incurred before approval was obtained. The issue primarily concerns:", "a": "Staff welfare", "o": ["Due process compliance", "Staff welfare", "Communication failure", "Records classification"]}, {"id": 132, "gl": "GL12-14", "q": "An officer handling personnel records discloses sensitive information to an unauthorized third party. Which principle has been violated?", "a": "Transparency", "o": ["Transparency", "Confidentiality", "Delegation", "Planning"]}, {"id": 133, "gl": "GL12-14", "q": "During an audit, supporting documents for a major payment cannot be located. The greatest implication is:", "a": "Weak accountability and control risk", "o": ["Increased transparency", "Weak accountability and control risk", "Better efficiency", "Reduced supervision"]}, {"id": 134, "gl": "GL12-14", "q": "A manager consistently approves expenditures without reviewing supporting documents. This reflects:", "a": "Weak financial control", "o": ["Effective delegation", "Weak financial control", "Improved efficiency", "Risk management"]}, {"id": 135, "gl": "GL12-14", "q": "Which of the following poses the greatest governance risk?", "a": "Concentration of authority without oversight", "o": ["Strong internal controls", "Concentration of authority without oversight", "Documented procedures", "Independent review"]}, {"id": 136, "gl": "GL12-14", "q": "A public officer receives a gift after influencing a procurement decision. This may be viewed as:", "a": "Conflict of interest and ethical breach", "o": ["Appreciation", "Conflict of interest and ethical breach", "Delegation", "Staff motivation"]}, {"id": 137, "gl": "GL12-14", "q": "An officer intentionally delays processing files to obtain unofficial benefits. This constitutes:", "a": "Corrupt practice", "o": ["Administrative discretion", "Corrupt practice", "Performance management", "Resource optimization"]}, {"id": 138, "gl": "GL12-14", "q": "A Ministry introduces electronic document management. The major expected benefit is:", "a": "Increased duplication", "o": ["Improved efficiency and retrieval", "Increased duplication", "Reduced accountability", "Elimination of controls"]}, {"id": 139, "gl": "GL12-14", "q": "Which control best reduces the risk of unauthorized payments?", "a": "Segregation of duties", "o": ["Segregation of duties", "Verbal approval", "Informal supervision", "Single-person control"]}, {"id": 140, "gl": "GL12-14", "q": "A department continues implementing a policy despite evidence of failure. This reflects weakness in:", "a": "Monitoring and evaluation", "o": ["Monitoring and evaluation", "Filing", "Communication", "Recruitment"]}, {"id": 141, "gl": "GL15-16", "q": "A supervisor knowingly certifies incomplete work as completed. This primarily violates:", "a": "Integrity", "o": ["Integrity", "Coordination", "Delegation", "Planning"]}, {"id": 142, "gl": "GL15-16", "q": "Which governance principle requires decisions to be made according to established laws and regulations?", "a": "Rule of Law", "o": ["Rule of Law", "Favoritism", "Patronage", "Centralization"]}, {"id": 143, "gl": "GL15-16", "q": "A Ministry experiences repeated procurement complaints from bidders. The most appropriate response is:", "a": "Strengthen transparency and review procedures", "o": ["Strengthen transparency and review procedures", "Restrict competition", "Ignore complaints", "Reduce documentation"]}, {"id": 144, "gl": "GL15-16", "q": "An officer destroys official records to conceal errors. This action primarily undermines:", "a": "Accountability", "o": ["Accountability", "Coordination", "Planning", "Delegation"]}, {"id": 145, "gl": "GL15-16", "q": "Which factor most strengthens institutional resilience?", "a": "Proper systems and documentation", "o": ["Proper systems and documentation", "Dependence on one individual", "Informal practices", "Unwritten procedures"]}, {"id": 146, "gl": "GL15-16", "q": "A public institution publishes procurement outcomes and contract awards. This primarily promotes:", "a": "Transparency", "o": ["Transparency", "Secrecy", "Patronage", "Favoritism"]}, {"id": 147, "gl": "GL15-16", "q": "A manager evaluates staff solely on personal relationships rather than performance. This weakens:", "a": "Merit and fairness", "o": ["Merit and fairness", "Filing systems", "Coordination", "Budgeting"]}, {"id": 148, "gl": "GL15-16", "q": "Which of the following is the most effective deterrent against administrative fraud?", "a": "Strong internal controls and accountability", "o": ["Strong internal controls and accountability", "Verbal warnings only", "Informal monitoring", "Staff rotation alone"]}, {"id": 149, "gl": "GL15-16", "q": "A highly effective Administrative Officer combines:", "a": "Professional competence, integrity, accountability, and sound judgment", "o": ["Professional competence, integrity, accountability, and sound judgment", "Political influence and secrecy", "Authority without accountability", "Personal loyalty over rules"]}, {"id": 150, "gl": "GL15-16", "q": "A highly effective Administrative Officer combines:", "a": "Professional competence, integrity, accountability, and sound judgment", "o": ["Professional competence, integrity, accountability, and sound judgment", "Political influence and secrecy", "Authority without accountability", "Personal loyalty over rules"]}, {"id": 151, "gl": "GL15-16", "q": "A Permanent Secretary discovers that a contract was split into several smaller contracts to avoid approval thresholds. This practice is:", "a": "Contract splitting and a breach of due process", "o": ["Cost-saving", "Contract packaging", "Contract splitting and a breach of due process", "Administrative flexibility"]}, {"id": 152, "gl": "GL15-16", "q": "During an investigation, a senior officer refuses to provide relevant official records. The most appropriate administrative response is:", "a": "Treat it as possible misconduct and compel compliance through due process", "o": ["Ignore the refusal", "Treat it as possible misconduct and compel compliance through due process", "Close the investigation", "Destroy related records"]}, {"id": 153, "gl": "GL15-16", "q": "A Ministry receives an FOI request for records that are already publicly available. The institution should:", "a": "Direct the applicant to the available source and process appropriately", "o": ["Refuse automatically", "Direct the applicant to the available source and process appropriately", "Ignore the request", "Classify the records"]}, {"id": 154, "gl": "GL15-16", "q": "An officer processes payments without verifying goods received. The major control weakness is:", "a": "Failure of verification controls", "o": ["Lack of procurement planning", "Failure of verification controls", "Weak filing system", "Poor communication"]}, {"id": 155, "gl": "GL15-16", "q": "A Director repeatedly approves staff training without regard to organizational needs. This primarily affects:", "a": "Strategic capacity development", "o": ["Strategic capacity development", "Security", "Protocol", "Filing"]}, {"id": 156, "gl": "GL15-16", "q": "Which of the following best reflects merit-based administration?", "a": "Promotion based on performance and qualifications", "o": ["Promotion based on performance and qualifications", "Promotion based on friendship", "Promotion based on ethnicity", "Promotion based on political support"]}, {"id": 157, "gl": "GL15-16", "q": "An officer alters procurement records after audit notification. This may constitute:", "a": "Serious misconduct and obstruction", "o": ["Administrative correction", "Serious misconduct and obstruction", "Record updating", "Delegation"]}, {"id": 158, "gl": "GL15-16", "q": "A supervisor intentionally withholds information needed by subordinates to perform their duties. This is likely to:", "a": "Create operational inefficiency", "o": ["Improve efficiency", "Create operational inefficiency", "Strengthen teamwork", "Improve accountability"]}, {"id": 159, "gl": "GL15-16", "q": "Which of the following is the strongest evidence during an administrative investigation?", "a": "Verifiable documentary records", "o": ["Rumour", "Verifiable documentary records", "Personal opinion", "Assumption"]}, {"id": 160, "gl": "GL15-16", "q": "A Ministry spends funds on activities outside approved budget provisions without authorization. This primarily violates:", "a": "Budgetary control principles", "o": ["Budgetary control principles", "Filing procedures", "Recruitment policy", "Attendance regulations"]}, {"id": 161, "gl": "GL15-16", "q": "A procurement committee member has a financial interest in a bidding company. The member should:", "a": "Declare the interest and recuse himself/herself", "o": ["Participate fully", "Declare the interest and recuse himself/herself", "Vote secretly", "Influence evaluation discreetly"]}, {"id": 162, "gl": "GL15-16", "q": "An officer approves expenditure based solely on verbal instruction. The greatest risk is:", "a": "Lack of documentary accountability", "o": ["Lack of documentary accountability", "Improved efficiency", "Faster approval", "Better supervision"]}, {"id": 163, "gl": "GL15-16", "q": "A public institution’s records are poorly organized, resulting in delays responding to FOI requests. The root administrative problem is:", "a": "Weak records management", "o": ["Weak records management", "Excess transparency", "Strong controls", "Excess supervision"]}, {"id": 164, "gl": "GL15-16", "q": "Which of the following most supports continuity during leadership transitions?", "a": "Institutionalized procedures and records", "o": ["Institutionalized procedures and records", "Personal influence", "Informal networks", "Unwritten instructions"]}, {"id": 165, "gl": "GL15-16", "q": "A Director discovers repeated overpayments to contractors. The first priority should be:", "a": "Investigation and corrective action", "o": ["Investigation and corrective action", "Staff transfer", "Additional procurement", "File closure"]}, {"id": 166, "gl": "GL15-16", "q": "The purpose of performance management is to:", "a": "Improve organizational effectiveness", "o": ["Improve organizational effectiveness", "Increase disciplinary actions only", "Reduce accountability", "Eliminate supervision"]}, {"id": 167, "gl": "GL15-16", "q": "An officer intentionally delays pension processing for unofficial benefits. This is:", "a": "Corruption and misconduct", "o": ["Administrative discretion", "Corruption and misconduct", "Performance management", "Delegation"]}, {"id": 168, "gl": "GL15-16", "q": "Which governance principle requires public officials to explain and justify decisions?", "a": "Accountability", "o": ["Accountability", "Patronage", "Secrecy", "Centralization"]}, {"id": 169, "gl": "GL15-16", "q": "A Ministry fails to maintain asset registers. The greatest consequence is:", "a": "Weak asset control and risk of loss", "o": ["Increased accountability", "Weak asset control and risk of loss", "Improved transparency", "Better reporting"]}, {"id": 170, "gl": "GL15-16", "q": "A public officer knowingly signs an inaccurate report. This primarily breaches:", "a": "Integrity and professionalism", "o": ["Integrity and professionalism", "Coordination", "Planning", "Communication"]}, {"id": 171, "gl": "GL15-16", "q": "During procurement evaluation, one bidder receives access to confidential competitor information. This violates:", "a": "Fair competition principles", "o": ["Fair competition principles", "Record retention", "Delegation", "Supervision"]}, {"id": 172, "gl": "GL15-16", "q": "A manager routinely ignores internal audit recommendations. This increases:", "a": "Organizational risk", "o": ["Organizational risk", "Accountability", "Efficiency", "Transparency"]}, {"id": 173, "gl": "GL15-16", "q": "Which administrative principle best ensures that no single officer controls an entire transaction process?", "a": "Segregation of duties", "o": ["Segregation of duties", "Unity of command", "Centralization", "Span of control"]}, {"id": 174, "gl": "GL15-16", "q": "An officer receives instructions that conflict with established regulations. The most appropriate action is:", "a": "Seek clarification through proper channels", "o": ["Seek clarification through proper channels", "Ignore regulations", "Implement immediately", "Leak information"]}, {"id": 175, "gl": "GL15-16", "q": "A Ministry implements a new policy without stakeholder communication. The most likely result is:", "a": "Resistance and implementation challenges", "o": ["Improved compliance", "Resistance and implementation challenges", "Better transparency", "Stronger accountability"]}, {"id": 176, "gl": "GL15-16", "q": "A staff member repeatedly accesses records outside assigned responsibilities. This raises concerns about:", "a": "Information security", "o": ["Information security", "Filing quality", "Delegation", "Planning"]}, {"id": 177, "gl": "GL15-16", "q": "Which factor most improves public trust in institutions?", "a": "Consistent transparency and accountability", "o": ["Consistent transparency and accountability", "Secrecy", "Patronage", "Political favoritism"]}, {"id": 178, "gl": "GL15-16", "q": "An officer intentionally destroys records relevant to an investigation. The act primarily undermines:", "a": "Accountability and justice", "o": ["Accountability and justice", "Efficiency", "Coordination", "Planning"]}, {"id": 179, "gl": "GL15-16", "q": "A Ministry consistently exceeds project timelines because responsibilities are unclear. The key management weakness is:", "a": "Poor role definition", "o": ["Poor role definition", "Excess accountability", "Strong supervision", "Effective delegation"]}, {"id": 180, "gl": "GL15-16", "q": "Which of the following is the strongest indicator of ethical leadership?", "a": "Consistent compliance with rules despite pressure", "o": ["Consistent compliance with rules despite pressure", "Personal loyalty", "Popularity", "Political influence"]}, {"id": 181, "gl": "GL15-16", "q": "A Ministry receives complaints that procurement awards consistently favor one contractor. The best administrative response is:", "a": "Conduct a transparent review of procurement processes", "o": ["Conduct a transparent review of procurement processes", "Ignore complaints", "Restrict competition", "Approve more contracts"]}, {"id": 182, "gl": "GL15-16", "q": "A department head uses official resources for personal business. This is:", "a": "Misuse of public resources", "o": ["Resource optimization", "Misuse of public resources", "Administrative flexibility", "Innovation"]}, {"id": 183, "gl": "GL15-16", "q": "Which of the following best supports organizational learning?", "a": "Documenting lessons learned", "o": ["Documenting lessons learned", "Concealing failures", "Avoiding reviews", "Limiting communication"]}, {"id": 184, "gl": "GL15-16", "q": "An officer falsifies attendance records to obtain financial benefits. This may constitute:", "a": "Misconduct and fraud", "o": ["Misconduct and fraud", "Administrative adjustment", "Delegation", "Resource management"]}, {"id": 185, "gl": "GL15-16", "q": "A procurement process is cancelled because competition was restricted unfairly. Which principle was compromised?", "a": "Fairness and competition", "o": ["Fairness and competition", "Confidentiality", "Filing", "Coordination"]}, {"id": 186, "gl": "GL15-16", "q": "A Ministry introduces periodic risk assessments. The primary objective is:", "a": "Identify and mitigate threats", "o": ["Identify and mitigate threats", "Increase paperwork only", "Delay decisions", "Reduce accountability"]}, {"id": 187, "gl": "GL15-16", "q": "Which of the following is most important when responding to audit findings?", "a": "Corrective action and compliance", "o": ["Corrective action and compliance", "Public criticism", "Delay", "Denial"]}, {"id": 188, "gl": "GL15-16", "q": "An officer processes transactions for a company secretly owned by a family member. This primarily involves:", "a": "Conflict of interest", "o": ["Conflict of interest", "Teamwork", "Delegation", "Communication"]}, {"id": 189, "gl": "GL15-16", "q": "Which management activity focuses on future objectives and actions?", "a": "Planning", "o": ["Planning", "Controlling", "Reporting", "Auditing"]}, {"id": 190, "gl": "GL15-16", "q": "A Ministry fails to monitor project implementation after contract award. The likely consequence is:", "a": "Increased project risk", "o": ["Increased project risk", "Better control", "Improved transparency", "Stronger accountability"]}, {"id": 191, "gl": "GL15-16", "q": "A public institution repeatedly loses important records despite previous warnings. The most appropriate strategic response is:", "a": "Comprehensive records management reform", "o": ["Comprehensive records management reform", "Ignore losses", "Reduce documentation", "Restrict all access"]}, {"id": 192, "gl": "GL15-16", "q": "Which governance principle ensures decisions are applied fairly and consistently?", "a": "Rule of Law", "o": ["Rule of Law", "Patronage", "Favoritism", "Nepotism"]}, {"id": 193, "gl": "GL15-16", "q": "A Director pressures staff to alter performance data to meet targets. This primarily violates:", "a": "Integrity", "o": ["Integrity", "Coordination", "Delegation", "Planning"]}, {"id": 194, "gl": "GL15-16", "q": "Which of the following best reflects value-for-money principles?", "a": "Achieving optimal outcomes at reasonable cost", "o": ["Achieving optimal outcomes at reasonable cost", "Selecting the cheapest option always", "Ignoring quality", "Restricting competition"]}, {"id": 195, "gl": "GL15-16", "q": "A Ministry continues funding a failing program despite repeated evidence of poor results. This reflects weakness in:", "a": "Monitoring and evaluation", "o": ["Monitoring and evaluation", "Filing", "Recruitment", "Communication"]}, {"id": 196, "gl": "GL15-16", "q": "An officer improperly discloses confidential personnel records. This primarily breaches:", "a": "Confidentiality obligations", "o": ["Confidentiality obligations", "Procurement regulations", "Financial controls", "Project management"]}, {"id": 197, "gl": "GL15-16", "q": "A senior officer refuses to declare a conflict of interest in a major contract award. This creates:", "a": "Ethical and governance risks", "o": ["Ethical and governance risks", "Better accountability", "Improved transparency", "Stronger competition"]}, {"id": 198, "gl": "GL15-16", "q": "Which of the following best protects public institutions from fraud?", "a": "Strong internal controls, oversight, and accountability", "o": ["Strong internal controls, oversight, and accountability", "Verbal approvals", "Informal arrangements", "Excessive secrecy"]}, {"id": 199, "gl": "GL15-16", "q": "A highly effective public institution is characterized by:", "a": "Transparency, accountability, efficiency, and responsiveness", "o": ["Transparency, accountability, efficiency, and responsiveness", "Patronage and secrecy", "Centralized informal decision-making", "Personal influence"]}, {"id": 200, "gl": "GL15-16", "q": "A senior Administrative Officer faced with political pressure to violate established regulations should:", "a": "Follow applicable laws, rules, and due process", "o": ["Comply quietly", "Follow applicable laws, rules, and due process", "Delegate responsibility", "Delay action indefinitely"]}, {"id": 201, "gl": "GL15-16", "q": "A Permanent Secretary is informed that a Director under his supervision has been maintaining a parallel ledger for unofficial transactions. The most appropriate immediate action is:", "o": ["Report the matter to the appropriate anti-corruption agency and suspend the Director pending investigation", "Quietly transfer the Director to another department", "Destroy the parallel ledger to avoid embarrassment", "Wait for the annual audit to surface the issue"], "a": "Report the matter to the appropriate anti-corruption agency and suspend the Director pending investigation", "exp": "Discovery of a parallel ledger is a serious financial crime. The Permanent Secretary must act immediately by reporting to the appropriate agency and suspending the officer to protect evidence and public funds."}, {"id": 202, "gl": "GL15-16", "q": "Under the Financial Regulations, which officer bears primary responsibility for ensuring that expenditure is within approved budget provisions before payment is made?", "o": ["The Auditor-General", "The Accounting Officer", "The Minister", "The Budget Office Director"], "a": "The Accounting Officer", "exp": "The Financial Regulations vest primary responsibility for budget compliance and expenditure control in the Accounting Officer, who must ensure all payments are within approved provisions."}, {"id": 203, "gl": "GL15-16", "q": "A Ministry awards a contract significantly above the approved cost estimate without additional approval. This is primarily a violation of:", "o": ["Staff welfare policy", "Due process and financial regulations governing expenditure approval thresholds", "The FOI Act", "Records management procedures"], "a": "Due process and financial regulations governing expenditure approval thresholds", "exp": "Awarding a contract above approved cost estimates without seeking additional approval violates financial regulations and procurement due process requirements."}, {"id": 204, "gl": "GL15-16", "q": "An officer in a sensitive position is found to have undisclosed business interests that directly conflict with his official duties. Under the PSR, the officer should:", "o": ["Be allowed to continue if performance is satisfactory", "Immediately declare the interests and be reassigned or required to divest", "Transfer the business to a family member", "Reduce the scope of official duties voluntarily"], "a": "Immediately declare the interests and be reassigned or required to divest", "exp": "The PSR requires officers in positions of conflict to declare interests fully. Reassignment or divestiture protects institutional integrity and eliminates the conflict."}, {"id": 205, "gl": "GL15-16", "q": "A Ministry's internal audit reveals that procurement files for the past two years are incomplete or missing. The most significant governance implication is:", "o": ["Minor administrative inconvenience", "Inability to establish accountability for expenditures, creating high risk of undetected fraud", "Reduced office space", "Delay in future procurement processes"], "a": "Inability to establish accountability for expenditures, creating high risk of undetected fraud", "exp": "Incomplete procurement files eliminate the audit trail, making it impossible to establish accountability and creating conditions where fraud can go undetected and unrecovered."}, {"id": 206, "gl": "GL15-16", "q": "During a performance review, a Director realizes that a key programme has been running for three years without any measurable outputs. The most appropriate administrative response is:", "o": ["Continue the programme to avoid disruption", "Initiate a structured programme evaluation and implement corrective action or discontinuation", "Increase funding to accelerate results", "Reassign the programme to a junior officer"], "a": "Initiate a structured programme evaluation and implement corrective action or discontinuation", "exp": "A programme with no measurable outputs after three years requires formal evaluation. Evidence-based decision-making may lead to restructuring or discontinuation to redirect resources effectively."}, {"id": 207, "gl": "GL15-16", "q": "An officer who has custody of official seals and stamps is transferred without handing them over formally. The greatest institutional risk is:", "o": ["Delay in printing official documents", "Potential misuse of official instruments and forgery of official documents", "Reduced office aesthetics", "Increased stationery costs"], "a": "Potential misuse of official instruments and forgery of official documents", "exp": "Official seals and stamps carry legal authority. Informal transfer without handover creates risk of misuse, document forgery, and fraud that can compromise institutional credibility."}, {"id": 208, "gl": "GL15-16", "q": "A senior officer instructs a subordinate to back-date an official approval document to comply with a regulatory deadline that was already missed. The subordinate should:", "o": ["Comply to avoid insubordination", "Refuse, document the instruction, and report through appropriate channels", "Back-date only by one day to minimize risk", "Comply but keep a private record"], "a": "Refuse, document the instruction, and report through appropriate channels", "exp": "Back-dating official documents is falsification regardless of the reason. The subordinate must refuse, document the unlawful instruction, and report through appropriate whistleblowing or supervisory channels."}, {"id": 209, "gl": "GL15-16", "q": "Which of the following best characterizes the role of the Accounting Officer in relation to the Board of a Government Agency?", "o": ["The Accounting Officer defers entirely to Board decisions on financial matters", "The Accounting Officer remains personally accountable to the legislature for the use of public funds regardless of Board decisions", "The Board assumes full financial accountability on behalf of the Accounting Officer", "Financial accountability transfers to the Minister when the Board approves expenditure"], "a": "The Accounting Officer remains personally accountable to the legislature for the use of public funds regardless of Board decisions", "exp": "The Accounting Officer's responsibility to the legislature is personal and statutory. Board approval does not transfer or diminish this accountability — the Accounting Officer must still ensure legality and propriety of all expenditures."}, {"id": 210, "gl": "GL15-16", "q": "A whistleblower within a Ministry reports evidence of systemic procurement fraud to the Permanent Secretary. The Permanent Secretary's primary obligation is:", "o": ["Protect the institution's public image by keeping the matter internal", "Refer the whistleblower for disciplinary action", "Ensure the whistleblower is protected, preserve evidence, and refer the matter for investigation", "Commission an informal peer review before deciding"], "a": "Ensure the whistleblower is protected, preserve evidence, and refer the matter for investigation", "exp": "Whistleblower protection, evidence preservation, and formal referral for investigation are the primary obligations. Suppressing the report or retaliating against the whistleblower compounds the institutional breach."}];
+
+// Build banks
+const BANKS = {
+  'GL7-10':  ALL_QS.filter(q => q.gl === 'GL7-10'),
+  'GL12-14': ALL_QS.filter(q => q.gl === 'GL12-14'),
+  'GL15-16': ALL_QS.filter(q => q.gl === 'GL15-16'),
+};
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+const S = {
+  name:'', grade:'', qs:[], answers:{}, visited:{},
+  cur:0, timer:null, secsLeft: CFG.durationMins*60, done:false
+};
+const LABS = ['A','B','C','D'];
+
+// ═══════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════
+const $ = id => document.getElementById(id);
+const ls = {
+  get: k => { try{return localStorage.getItem(k)}catch{return null} },
+  set: (k,v) => { try{localStorage.setItem(k,v)}catch{} },
+};
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function fmt(s){ const m=Math.floor(s/60),sc=s%60; return `${String(m).padStart(2,'0')}:${String(sc).padStart(2,'0')}`; }
+function now(){ return Date.now(); }
+
+// ═══════════════════════════════════════════
+// LOCK / MODE CHECKS
+// ═══════════════════════════════════════════
+function showLock(title,msg){
+  $('lockTitle').textContent=title; $('lockMsg').textContent=msg;
+  $('lockWrap').style.display='flex'; $('loginWrap').style.display='none';
+  $('examWrap').style.display='none'; $('reviewWrap').style.display='none';
+  if(S.timer) clearInterval(S.timer);
+}
+function isAdmin(){
+  try{ return localStorage.getItem('edaAdmin')==='1'; }catch{ return false; }
+}
+let _tapCount=0,_tapTimer=null;
+function logoTap(){
+  _tapCount++;
+  clearTimeout(_tapTimer);
+  _tapTimer=setTimeout(()=>{ _tapCount=0; },1400);
+  if(_tapCount>=5){ _tapCount=0; clearTimeout(_tapTimer); openAdmin(); }
+}
+function openAdmin(){
+  if(isAdmin()) return openAdminPanel();
+  const p=prompt('Administrator Password:');
+  if(p===null) return;
+  if(p===CFG.adminPassword){
+    try{ localStorage.setItem('edaAdmin','1'); }catch{}
+    openAdminPanel();
+  } else {
+    alert('Incorrect password.');
+  }
+}
+function openAdminPanel(){
+  const body=$('adminBody');
+  let h='';
+  const done=ls.get('examDone')==='1';
+  const subAt=ls.get('submittedAt');
+  const startMs=ls.get('startMs');
+  const stateRaw=ls.get('examState');
+
+  h+=`<div><b>Attempt status:</b> ${done?'✅ Submitted (locked)':'⏳ Not yet submitted'}</div>`;
+  if(startMs) h+=`<div><b>Started:</b> ${new Date(parseInt(startMs)).toLocaleString()}</div>`;
+  if(subAt) h+=`<div><b>Submitted:</b> ${new Date(parseInt(subAt)).toLocaleString()}</div>`;
+
+  let st=null;
+  if(stateRaw){ try{ st=JSON.parse(stateRaw); }catch{} }
+
+  if(st){
+    const answered=Object.keys(st.answers||{}).length;
+    let correct=0;
+    (st.qs||[]).forEach((q,i)=>{ if(st.answers && st.answers[i]===q.a) correct++; });
+    h+=`<hr style="margin:10px 0;border:none;border-top:1px solid var(--gb)">`;
+    h+=`<div><b>Candidate:</b> ${st.name||'—'}</div>`;
+    h+=`<div><b>Grade Level:</b> ${st.grade||'—'}</div>`;
+    h+=`<div><b>Answered:</b> ${answered} / ${(st.qs||[]).length}</div>`;
+    h+=`<div><b>Correct so far:</b> ${correct}</div>`;
+  } else if(!done){
+    h+=`<div style="margin-top:8px;color:var(--g4)">No in-progress or saved session found on this device.</div>`;
+  }
+
+  if(!stateRaw && !done){
+    h='<div style="color:var(--g4)">No candidate data found in this browser\'s storage.</div>';
+  }
+
+  body.innerHTML=h;
+  $('adminModal').classList.add('show');
+}
+function closeAdminModal(){ $('adminModal').classList.remove('show'); }
+function adminResetAttempt(){
+  if(!confirm('This clears the saved attempt/lock on THIS device so a candidate can start again. Continue?')) return;
+  ls.set('examDone',''); ls.set('examState',''); ls.set('submittedAt',''); ls.set('startMs','');
+  alert('Attempt data cleared on this device.');
+  closeAdminModal();
+  location.reload();
+}
+function checkAccess(){
+  if(CFG.mode!=='LIVE') return true;
+  const n=now();
+  if(CFG.examHardCutoff && n>=new Date(CFG.examHardCutoff).getTime()){
+    showLock('Session Expired','This CBT session has officially ended.'); return false;
+  }
+  if(CFG.examStartTime && n<new Date(CFG.examStartTime).getTime()){
+    const d=new Date(CFG.examStartTime);
+    showLock('Session Not Yet Open',`Examination opens at ${d.toLocaleString()}.`); return false;
+  }
+  if(ls.get('examDone')==='1'){
+    showLock('Attempt Already Used','This attempt has already been submitted. Results are permanently locked.'); return false;
+  }
+  return true;
+}
+function markDone(){
+  if(isAdmin()) return; // admin runs never lock the device for real candidates
+  if(CFG.mode==='LIVE'){ ls.set('examDone','1'); ls.set('submittedAt',String(now())); }
+}
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+window.addEventListener('load', ()=>{
+  if(CFG.mode==='LIVE'){
+    if(!checkAccess()) return;
+    // Restore in-progress session
+    const saved=ls.get('examState');
+    if(saved){
+      try{
+        const st=JSON.parse(saved);
+        Object.assign(S,st);
+        // Recalc timer from candidateStartTime
+        const startMs=parseInt(ls.get('startMs')||'0');
+        const elapsed=Math.floor((now()-startMs)/1000);
+        const hardLeft = CFG.examHardCutoff
+          ? Math.floor((new Date(CFG.examHardCutoff).getTime()-now())/1000)
+          : Infinity;
+        S.secsLeft = Math.min(Math.max(CFG.durationMins*60-elapsed,0), hardLeft);
+        if(S.secsLeft<=0){ submitExam(true); return; }
+        initExamUI();
+      } catch(e){}
+    }
+  }
+});
+
+function showErr(msg){ $('errBox').textContent=msg; $('errBox').style.display='block'; }
+
+// ═══════════════════════════════════════════
+// START
+// ═══════════════════════════════════════════
+function startExam(){
+  const name=$('iName').value.trim();
+  const pass=$('iPass').value;
+  const grade=$('iGrade').value;
+  if(!name) return showErr('Please enter your full name.');
+  if(!pass) return showErr('Please enter the session password.');
+  if(!grade) return showErr('Please select a grade level.');
+  if(pass!==CFG.password) return showErr('Incorrect session password. Please try again.');
+  if(!checkAccess()) return;
+
+  const bank=BANKS[grade];
+  if(!bank || bank.length<CFG.totalQs)
+    return showErr(`Question bank error: only ${bank?.length||0} questions available for ${grade}.`);
+
+  S.name=name; S.grade=grade;
+  S.qs=shuffle(bank).slice(0,CFG.totalQs).map(q=>({...q,so:shuffle(q.o)}));
+  S.answers={}; S.visited={}; S.cur=0; S.secsLeft=CFG.durationMins*60; S.done=false;
+
+  if(CFG.mode==='LIVE'){
+    ls.set('startMs',String(now()));
+    saveState();
+  }
+  initExamUI();
+}
+
+function initExamUI(){
+  $('loginWrap').style.display='none';
+  $('examWrap').style.display='block';
+  $('dName').textContent=S.name;
+  $('dGrade').textContent=S.grade.replace('GL','GL ').replace('-','–');
+  $('glBadge').textContent=S.grade.replace('GL','GL ').replace('-','–');
+  buildPalette();
+  loadQ(S.cur);
+  startTimer();
+}
+
+function saveState(){
+  if(CFG.mode!=='LIVE'||isAdmin()) return;
+  ls.set('examState', JSON.stringify({name:S.name,grade:S.grade,qs:S.qs,answers:S.answers,visited:S.visited,cur:S.cur}));
+}
+
+// ═══════════════════════════════════════════
+// TIMER
+// ═══════════════════════════════════════════
+function startTimer(){
+  updateTimer();
+  S.timer=setInterval(()=>{
+    if(CFG.mode==='LIVE' && CFG.examHardCutoff){
+      const hl=Math.floor((new Date(CFG.examHardCutoff).getTime()-now())/1000);
+      if(hl<=0){ clearInterval(S.timer); submitExam(true); return; }
+      S.secsLeft=Math.min(S.secsLeft,hl);
+    }
+    S.secsLeft--;
+    updateTimer();
+    if(S.secsLeft<=0){ clearInterval(S.timer); submitExam(true); }
+  },1000);
+}
+function updateTimer(){
+  const sl=Math.max(0,S.secsLeft);
+  $('timerD').textContent=fmt(sl);
+  $('timerB').classList.remove('warn','crit');
+  if(sl<=300) $('timerB').classList.add('crit');
+  else if(sl<=600) $('timerB').classList.add('warn');
+}
+
+// ═══════════════════════════════════════════
+// QUESTION
+// ═══════════════════════════════════════════
+function loadQ(idx){
+  S.visited[idx]=true; S.cur=idx;
+  const q=S.qs[idx];
+  $('qBadge').textContent=`Question ${idx+1} of ${CFG.totalQs}`;
+  $('qTxt').textContent=q.q;
+  const list=$('optsList'); list.innerHTML='';
+  q.so.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opt'+(S.answers[idx]===opt?' sel':'');
+    btn.innerHTML=`<span class="opt-lt">${LABS[i]}</span><span>${opt}</span>`;
+    btn.onclick=()=>selectAns(idx,opt);
+    list.appendChild(btn);
+  });
+  $('btnPrev').disabled=idx===0;
+  $('btnNext').disabled=idx===S.qs.length-1;
+  updateProg(); updatePalette();
+  if(CFG.mode==='LIVE') saveState();
+}
+function selectAns(idx,opt){ S.answers[idx]=opt; loadQ(idx); }
+function nav(d){ const n=S.cur+d; if(n>=0&&n<S.qs.length) loadQ(n); }
+
+// ═══════════════════════════════════════════
+// PALETTE
+// ═══════════════════════════════════════════
+function buildPalette(){
+  const g=$('palGrid'); g.innerHTML='';
+  S.qs.forEach((_,i)=>{
+    const b=document.createElement('button');
+    b.className='pq'; b.textContent=i+1; b.id=`pq${i}`;
+    b.onclick=()=>loadQ(i);
+    g.appendChild(b);
+  });
+}
+function updatePalette(){
+  S.qs.forEach((_,i)=>{
+    const b=$(`pq${i}`); if(!b) return;
+    b.className='pq';
+    if(i===S.cur) b.classList.add('cur');
+    else if(S.answers[i]!==undefined) b.classList.add('ans');
+    else if(S.visited[i]) b.classList.add('vis');
+  });
+}
+function updateProg(){
+  const a=Object.keys(S.answers).length;
+  $('dProg').textContent=`${a} / ${CFG.totalQs}`;
+}
+
+// ═══════════════════════════════════════════
+// SUBMIT
+// ═══════════════════════════════════════════
+function confirmSubmit(){
+  const a=Object.keys(S.answers).length;
+  $('mTot').textContent=CFG.totalQs;
+  $('mAns').textContent=a;
+  $('mUns').textContent=CFG.totalQs-a;
+  $('mTime').textContent=fmt(S.secsLeft);
+  $('modal').classList.add('show');
+}
+function closeModal(){ $('modal').classList.remove('show'); }
+
+function submitExam(auto=false){
+  if(S.done) return;
+  S.done=true;
+  closeModal();
+  if(S.timer) clearInterval(S.timer);
+  markDone();
+  if(CFG.mode==='LIVE') ls.set('examState','');
+  showReview();
+}
+
+// ═══════════════════════════════════════════
+// REVIEW
+// ═══════════════════════════════════════════
+function showReview(){
+  $('examWrap').style.display='none';
+  $('reviewWrap').style.display='block';
+  let correct=0,wrong=0,unanswered=0;
+  S.qs.forEach((q,i)=>{
+    const ch=S.answers[i];
+    if(!ch) unanswered++;
+    else if(ch===q.a) correct++;
+    else wrong++;
+  });
+  const pct=Math.round((correct/CFG.totalQs)*100);
+  $('sRing').style.setProperty('--pct',pct);
+  $('sPct').textContent=pct+'%';
+  $('resName').textContent=S.name;
+  $('rsC').textContent=correct; $('rsW').textContent=wrong; $('rsU').textContent=unanswered;
+
+  let cls,bg,col;
+  if(pct>=80){cls='Excellent';bg='#d1fae5';col='#065f46';}
+  else if(pct>=70){cls='Very Good';bg='#dbeafe';col='#1e40af';}
+  else if(pct>=60){cls='Good';bg='#fef9c3';col='#713f12';}
+  else if(pct>=50){cls='Fair';bg='#ffedd5';col='#9a3412';}
+  else{cls='Needs Improvement';bg='#fee2e2';col='#991b1b';}
+  const cb=$('clsBadge');
+  cb.textContent=cls; cb.style.background=bg; cb.style.color=col;
+
+  const list=$('revList'); list.innerHTML='';
+  S.qs.forEach((q,i)=>{
+    const ch=S.answers[i];
+    const isC=ch===q.a;
+    const stCls=!ch?'u':(isC?'c':'w');
+    const stLbl=!ch?'Unanswered':(isC?'Correct':'Wrong');
+    const div=document.createElement('div');
+    div.className='glass rev-item';
+    let optsH='';
+    q.so.forEach((opt,j)=>{
+      let oc='n',ic='';
+      if(opt===q.a){oc='c';ic='✓';}
+      else if(opt===ch&&!isC){oc='w';ic='✗';}
+      optsH+=`<div class="ri-opt ${oc}"><span class="ri-ic">${ic||LABS[j]}</span>${opt}</div>`;
+    });
+    div.innerHTML=`
+      <div class="ri-hdr">
+        <div class="ri-q"><span class="ri-n">Q${i+1}.</span> ${q.q}</div>
+        <span class="ri-st ${stCls}">${stLbl}</span>
+      </div>
+      <div class="ri-opts">${optsH}</div>
+      <div class="ri-exp">💡 ${q.exp||'Answer: '+q.a}</div>`;
+    list.appendChild(div);
+  });
+
+  // Review window expiry (LIVE)
+  if(CFG.mode==='LIVE'){
+    const subMs=parseInt(ls.get('submittedAt')||'0');
+    const revEnd=subMs+CFG.reviewMins*60*1000;
+    const cutMs=CFG.examHardCutoff?new Date(CFG.examHardCutoff).getTime():Infinity;
+    if(now()>=Math.min(revEnd,cutMs)) $('expiredBanner').style.display='block';
+  }
+}
+</script>
+</body>
+</html>
